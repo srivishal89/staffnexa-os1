@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Send, Sparkles, User, Bot, Paperclip, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { GoogleGenAI } from "@google/genai";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 
 interface ChatMessage {
   role: "user" | "assistant";

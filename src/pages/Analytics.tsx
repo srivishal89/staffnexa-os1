@@ -6,15 +6,14 @@ import {
   CartesianGrid, 
   Tooltip, 
   ResponsiveContainer, 
-  LineChart, 
-  Line,
-  PieChart,
-  Pie,
-  Cell
+  PieChart, 
+  Pie, 
+  Cell 
 } from 'recharts';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../components/ui/card";
+import { Button } from "../components/ui/button";
 import { Download, TrendingUp, Users, Briefcase, Clock } from "lucide-react";
+import { cn } from "../lib/utils";
 
 const data = [
   { name: 'Jan', hires: 12, applications: 120 },
@@ -39,7 +38,7 @@ export function Analytics() {
     <div className="flex-1 p-8 space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Analytics</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Analytics</h2>
           <p className="text-muted-foreground">Deep dive into your recruitment performance and metrics.</p>
         </div>
         <Button variant="outline" className="gap-2 rounded-xl h-11 px-6">
@@ -112,7 +111,7 @@ export function Analytics() {
                   paddingAngle={5}
                   dataKey="value"
                 >
-                  {sourceData.map((entry, index) => (
+                  {sourceData.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
@@ -137,8 +136,4 @@ export function Analytics() {
       </div>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }

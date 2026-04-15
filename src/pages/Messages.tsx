@@ -1,11 +1,11 @@
-import { Search, Send, Paperclip, MoreHorizontal, Phone, Video, User, Plus, MessageCircle, Smartphone } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Search, Send, Paperclip, MoreHorizontal, Phone, Video, Plus, MessageCircle, Smartphone } from "lucide-react";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Card, CardContent } from "../components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import React, { useState, useRef, useEffect } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 import { toast } from "sonner";
 
 interface Message {
@@ -186,7 +186,7 @@ export function Messages() {
         <div className="absolute inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <Card className="w-full max-w-md glass-card border-none shadow-2xl">
             <CardContent className="p-5 sm:p-6 space-y-6">
-              <h3 className="text-lg sm:text-xl font-black tracking-tight">Start New Conversation</h3>
+              <h3 className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white">Start New Conversation</h3>
               <form onSubmit={handleCreateNewChat} className="space-y-4">
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Candidate Name</label>
@@ -251,7 +251,7 @@ export function Messages() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <p className="font-bold text-xs truncate">{contact.name}</p>
+                    <p className="font-bold text-xs truncate text-slate-900 dark:text-white">{contact.name}</p>
                     <span className="text-[9px] text-muted-foreground font-medium">{contact.time}</span>
                   </div>
                   <p className={cn(
@@ -283,7 +283,7 @@ export function Messages() {
               <AvatarFallback className="bg-primary/10 text-primary font-bold text-xs">{selectedContact.avatar}</AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <p className="font-bold text-sm truncate">{selectedContact.name}</p>
+              <p className="font-bold text-sm truncate text-slate-900 dark:text-white">{selectedContact.name}</p>
               <p className={cn(
                 "text-[10px] font-black uppercase tracking-widest",
                 selectedContact.online ? "text-green-500" : "text-muted-foreground"

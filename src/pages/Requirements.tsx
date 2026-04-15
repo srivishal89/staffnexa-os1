@@ -1,10 +1,10 @@
 import { Plus, Search, Filter, MoreVertical, Briefcase } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/utils";
 
 const jobs = [
   { id: "1", title: "Senior Frontend Engineer", department: "Engineering", type: "Full-time", status: "Active", applicants: 24, posted: "2 days ago" },
@@ -13,12 +13,12 @@ const jobs = [
   { id: "4", title: "Marketing Lead", department: "Marketing", type: "Full-time", status: "Draft", applicants: 0, posted: "Just now" },
 ];
 
-export function Jobs({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+export function Requirements({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Jobs</h2>
+          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Requirements</h2>
           <p className="text-xs text-muted-foreground font-medium">Manage your open positions and recruitment pipelines.</p>
         </div>
         <Button 

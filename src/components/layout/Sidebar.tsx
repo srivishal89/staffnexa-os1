@@ -14,34 +14,37 @@ import {
   X,
   Menu
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { cn } from "../../lib/utils";
+import { Button } from "../ui/button";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { UserRole, ROLE_PERMISSIONS } from "../types";
+import { ROLE_PERMISSIONS } from "../../types";
+import { useAuth } from "../../context/AuthContext";
 
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
-  onLogout: () => void;
-  userRole: UserRole;
   isOpen?: boolean;
   setIsOpen?: (open: boolean) => void;
 }
 
-export function Sidebar({ activeTab, setActiveTab, onLogout, userRole, isOpen, setIsOpen }: SidebarProps) {
+export function Sidebar({ activeTab, setActiveTab, isOpen, setIsOpen }: SidebarProps) {
+  const { user, logout } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
+
+  if (!user) return null;
 
   const menuItems = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "jobs", label: "Jobs", icon: Briefcase },
+    { id: "jobs", label: "Requirements", icon: Briefcase },
     { id: "candidates", label: "Candidates", icon: Users },
+    { id: "clients", label: "Clients", icon: Users },
     { id: "ai-assistant", label: "AI Assistant", icon: Sparkles },
     { id: "interviews", label: "Interviews", icon: Calendar },
     { id: "messages", label: "Messages", icon: MessageSquare },
     { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "settings", label: "Settings", icon: Settings },
-  ].filter(item => ROLE_PERMISSIONS[userRole].includes(item.id));
+  ].filter(item => ROLE_PERMISSIONS[user.role].includes(item.id));
 
   const SidebarContent = () => (
     <>
@@ -103,7 +106,7 @@ export function Sidebar({ activeTab, setActiveTab, onLogout, userRole, isOpen, s
             "w-full justify-start gap-3 h-9 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 text-xs",
             isCollapsed && !isOpen && "justify-center px-0"
           )}
-          onClick={onLogout}
+          onClick={logout}
         >
           <LogOut className="h-4 w-4" />
           {(!isCollapsed || isOpen) && <span>Logout</span>}

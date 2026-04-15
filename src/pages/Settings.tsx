@@ -9,16 +9,17 @@ import {
   Lock,
   ShieldAlert
 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "../components/ui/card";
+import { Button } from "../components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+import { Input } from "../components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "motion/react";
 import { UserRole, ROLE_PERMISSIONS } from "../types";
+import { cn } from "../lib/utils";
 
 interface SettingsProps {
   userRole: UserRole;
@@ -30,7 +31,7 @@ export function Settings({ userRole }: SettingsProps) {
   return (
     <div className="flex-1 p-8 space-y-8">
       <div>
-        <h2 className="text-3xl font-bold tracking-tight">Settings</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Settings</h2>
         <p className="text-muted-foreground">Manage your account settings and preferences.</p>
       </div>
 
@@ -70,7 +71,7 @@ export function Settings({ userRole }: SettingsProps) {
               <div className="flex items-center gap-6">
                 <div className="relative group">
                   <div className="w-24 h-24 rounded-2xl bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <img src="https://picsum.photos/seed/admin/200/200" alt="Profile" className="w-full h-full object-cover" />
+                    <img src="https://picsum.photos/seed/admin/200/200" alt="Profile" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                   </div>
                   <Button size="icon" variant="secondary" className="absolute -bottom-2 -right-2 rounded-lg shadow-lg">
                     <Globe className="h-4 w-4" />
@@ -200,8 +201,4 @@ export function Settings({ userRole }: SettingsProps) {
       </Tabs>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }

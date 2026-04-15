@@ -1,8 +1,9 @@
 import { Calendar as CalendarIcon, Clock, Video, MapPin, MoreVertical, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "../components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { cn } from "../lib/utils";
 
 const interviews = [
   { id: "1", candidate: "Alex Johnson", role: "Frontend Engineer", time: "10:00 AM", type: "Video Call", status: "Upcoming", interviewer: "Sarah Jenkins" },
@@ -16,7 +17,7 @@ export function Interviews() {
     <div className="flex-1 p-8 space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Interviews</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Interviews</h2>
           <p className="text-muted-foreground">Keep track of your upcoming and past interview schedules.</p>
         </div>
         <Button className="gap-2 rounded-xl h-11 px-6 shadow-lg shadow-primary/20">
@@ -96,7 +97,7 @@ export function Interviews() {
                         {interview.status}
                       </Badge>
                     </div>
-                    <h4 className="font-bold">{interview.candidate}</h4>
+                    <h4 className="font-bold text-slate-900 dark:text-white">{interview.candidate}</h4>
                     <p className="text-xs text-muted-foreground">{interview.role}</p>
                     <div className="flex items-center gap-4 pt-2">
                       <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
@@ -119,8 +120,4 @@ export function Interviews() {
       </div>
     </div>
   );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }

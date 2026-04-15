@@ -25,18 +25,16 @@ import {
 import { UserRole } from "../types";
 import { cn } from "@/lib/utils";
 
-interface LoginPageProps {
-  onLogin: (email: string, role: UserRole) => void;
-  isLoading: boolean;
-}
+import { useAuth } from "../context/AuthContext";
 
-export function LoginPage({ onLogin, isLoading }: LoginPageProps) {
+export function Login({ isLoading }: { isLoading: boolean }) {
+  const { login } = useAuth();
   const [email, setEmail] = useState("admin@staffnexa.com");
   const [selectedRole, setSelectedRole] = useState<UserRole>('admin');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onLogin(email, selectedRole);
+    login(email, selectedRole);
   };
 
   return (
